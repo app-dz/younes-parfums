@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "site": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'PUT_YOUR_ADMIN_UID'"
+    },
+    "orders": {
+      ".read": "auth != null && auth.uid === 'PUT_YOUR_ADMIN_UID'",
+      ".write": "auth != null && auth.uid === 'PUT_YOUR_ADMIN_UID'",
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['name','phone','product','status','date','type','price'])",
+        "name": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "phone": { ".validate": "newData.isString() && newData.val().length <= 10" },
+        "product": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "wilaya": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "address": { ".validate": "newData.isString() && newData.val().length <= 200" },
+        "note": { ".validate": "newData.isString() && newData.val().length <= 500" },
+        "price": { ".validate": "newData.isNumber()" },
+        "qty": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 99" },
+        "date": { ".validate": "newData.isNumber()" },
+        "type": { ".validate": "newData.val() === 'digital' || newData.val() === 'physical' || newData.val() === 'service'" },
+        "status": { ".validate": "newData.val() === 'new' || newData.val() === 'progress' || newData.val() === 'done' || newData.val() === 'cancel'" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

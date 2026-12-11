@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>متجر العطور</title>
+  <meta name="description" content="عطور أصلية رجالية ونسائية بالدينار الجزائري مع التوصيل إلى 69 ولاية">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo.png">
+</head>
+<body>
+
+  <div class="topbar"><span class="dot"></span><span id="topbarText"></span></div>
+
+  <header class="header">
+    <a href="#" class="brand">
+      <img class="logo" src="images/logo.png" alt="Younes Parfum">
+      <span class="brand-text"><strong id="brandName"></strong><em id="brandTag"></em></span>
+    </a>
+    <label class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="search" type="search" placeholder="ابحث عن عطر أو ماركة">
+    </label>
+    <nav class="socials" id="socials" aria-label="روابط التواصل"></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">✨ عطور أصلية بتوصيل سريع داخل الجزائر</span>
+      <h1>اكتشف عطرك المميز مع <span class="gold" id="heroBrand"></span></h1>
+      <h2>رائحة تعبّر عنك</h2>
+      <p>تشكيلة من العطور الرجالية والنسائية والباقات الهدايا بأسعار مناسبة. اطلب الآن وسنتواصل معك لتأكيد الطلب وتوصيله إلى باب بيتك.</p>
+      <div class="features">
+        <article><span class="ico">🚚</span><div><h3>توصيل 69 ولاية</h3><p>إلى المنزل أو مكتب التوصيل</p></div></article>
+        <article><span class="ico">💵</span><div><h3>الدفع عند الاستلام</h3><p>لا تدفع إلا بعد استلام طلبك</p></div></article>
+        <article><span class="ico">💎</span><div><h3>جودة وثبات</h3><p>عطور مختارة برائحة تدوم طويلا</p></div></article>
+        <article><span class="ico">🎁</span><div><h3>باقات وهدايا</h3><p>تغليف أنيق للمناسبات</p></div></article>
+      </div>
+    </section>
+
+    <div class="tabs" id="tabs"></div>
+    <section class="products" id="products"></section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> <span id="footBrand"></span> — جميع الحقوق محفوظة</p>
+    <button type="button" class="admin-link" id="adminLink">لوحة التحكم</button>
+  </footer>
+
+  <!-- نافذة عامة: الطلب / كلمة السر / تعديل منتج -->
+  <dialog id="modal">
+    <button type="button" class="close" data-close aria-label="إغلاق">×</button>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <!-- لوحة التحكم -->
+  <section class="panel" id="panel" hidden>
+    <div class="panel-head">
+      <strong>لوحة التحكم</strong>
+      <span id="syncState" class="sync"></span>
+      <button type="button" class="btn ghost" id="panelClose">خروج</button>
+    </div>
+    <div class="panel-tabs">
+      <button type="button" data-view="orders" class="active">الطلبات <span id="newCount" class="count" hidden></span></button>
+      <button type="button" data-view="items">المنتجات</button>
+      <button type="button" data-view="links">الروابط والإعدادات</button>
+    </div>
+
+    <div class="view" id="view-orders">
+      <div class="toolbar">
+        <select id="orderFilter">
+          <option value="all">كل الطلبات</option>
+          <option value="physical">عطور</option>
+          <option value="pack">باقات</option>
+        </select>
+        <button type="button" class="btn ghost" id="exportCsv">تصدير Excel (CSV)</button>
+      </div>
+      <div id="orders" class="list"></div>
+    </div>
+
+    <div class="view" id="view-items" hidden>
+      <div class="toolbar"><button type="button" class="btn gold-btn" id="addProduct">+ إضافة منتج</button></div>
+      <div id="adminProducts" class="list"></div>
+    </div>
+
+    <div class="view" id="view-links" hidden>
+      <form id="linksForm" class="form"></form>
+      <div class="toolbar">
+        <button type="button" class="btn ghost" id="exportData">تنزيل data.js لنشر التعديلات</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
